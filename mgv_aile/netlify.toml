@@ -1,0 +1,23 @@
+# AZIM — Netlify deploy ayarları
+# Frontend (React/Vite) Netlify'da; backend (FastAPI) ayrı bir serviste olmalı (Render, Railway vb.)
+
+[build]
+  base    = "azim/frontend"
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA: tüm yolları index.html'e yönlendir (React Router)
+[[redirects]]
+  from = "/*"
+  to   = "/index.html"
+  status = 200
+
+# Başlık ve meta (isteğe bağlı)
+[build.processing]
+  skip_processing = false
+
+[build.processing.html]
+  pretty_urls = true
